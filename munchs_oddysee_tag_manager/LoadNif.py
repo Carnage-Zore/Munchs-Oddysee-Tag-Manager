@@ -22,22 +22,7 @@ import numpy as np
 
 #import tkinter as tk
 #from tkinter import filedialog
-"""
-MY LIST
- The standard list reverse method is dumb.
- it is dumb as it mutates instead of returning. doing this is fine for complex objects but not a primitive list
- additionaly the buit-in reversed() func doesnt return the type list that was input an has to be cast to the type after
- They shoulda just added the reversed func to the list type as a seperate method that returns instead of mutating
- the hacky and unreadable solution is value = [1, 2, 3][::-1] while small its not intuitive
- and could be replaced with 'value = [1, 2, 3].reversed()'
- In Summary:
- 'value = [1, 2, 3].reversed()' -> readable, intuitive, allows the reverse() method to still exist if you wanted to mutate
- instead of:
- 'value = [1, 2, 3].reverse()' -> mutates instead of returning, unintuitive
- 'value = list(reversed([1, 2, 3]))' -> doesnt return the list type that was input, needs to be cast, unintuitive
- 'value = [1, 2, 3][::-1]' -> hacky, unintuitive, unreadable
- so i made a class to implement it :)
-"""
+
 class mylist(list):
     def reversed(self):
         return mylist(self[::-1])
